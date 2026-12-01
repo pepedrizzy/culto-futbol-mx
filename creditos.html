@@ -18,11 +18,14 @@ a{color:#0f5132}.nota{color:#4b5a63;font-size:15px}li{margin:6px 0}
 <ul id="lista"></ul>
 <p class="nota">¿Eres autor de alguna foto y quieres corregir el crédito o que la quitemos? Escríbenos desde el botón "Sugerencias y contacto" del juego.</p>
 </main>
-<script src="players.js"></script><script src="engine.js"></script><script src="fotos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="players.js"></script><script src="engine.js"></script><script src="fotos.js"></script>
 <script>
+(async () => {
 const P = window.CULTO.cargar(window.CULTO_RAW), M = Object.fromEntries(P.map(p => [p.id, p])), F = window.CULTO_FOTOS || {};
+try { const cfg = window.CULTO_CONFIG || {}; const sb = window.supabase.createClient(cfg.url, cfg.anonKey); const r = await sb.from("fotos").select("jugador_id,credito,fuente"); (r.data || []).forEach(f => F[f.jugador_id] = { credito: f.credito, fuente: f.fuente }); } catch (e) {}
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const ids = Object.keys(F).filter(id => M[id] && F[id].credito).sort((a, b) => M[a].nombre.localeCompare(M[b].nombre, "es"));
 document.getElementById("lista").innerHTML = ids.length ? ids.map(id => `<li><b>${esc(M[id].nombre)}</b>: ${esc(F[id].credito)}${F[id].fuente ? ` · <a href="${esc(F[id].fuente)}" target="_blank" rel="noopener">ver en Commons</a>` : ""}</li>`).join("") : "<li>Todavía no hay fotos cargadas.</li>";
+})();
 </script>
 </body></html>
