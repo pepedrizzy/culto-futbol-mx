@@ -583,25 +583,57 @@ Alan Cervantes|MED|Santos|20|73|co
 Giovani Casillas|MED|Chivas|10|71|ll
 Michael Estrada|DEL|Toluca|20|74|g
 Juan Otero|MED|Santos|20|73|v
+Rafael Puente|POR|Atlante|70|82|at|Rafa
+Antonio Carbajal|POR|León|60|84|at|Tota
+Javier Valdivia|DEL|Chivas|60|82|g|Chalo
+Aarón Padilla|DEL|Pumas|60|79|v
+José Vantolrá|DEF|Toluca|60|78|mu
+Alberto Onofre|MED|Chivas|60|81|cr
+Manuel Lapuente|DEL|Necaxa|60|76|g
+Jesús del Muro|DEF|Atlas|60|78|mu
+Héctor Sanabria|DEF|Pumas|70|77|mu
+Ricardo Ferretti|DEL|Pumas|70|80|c|Tuca
+Gonzalo Farfán|MED|América|80|80|cr
+Miguel España|MED|Pumas|80|80|co
+Carlos de los Cobos|DEF|América|80|79|mu
+Antonio Carlos Santos|DEF|América|80|81|mu
+Eduardo de la Torre|MED|Chivas|80|77|co|Yayo
+Fabián Estay|MED|Toluca|90|81|cr
+Ivo Basay|DEL|Necaxa|90|79|g
+Luis Miguel Salvador|DEL|Necaxa|90|77|g
+Gilberto Mora|MED|Tijuana|20|80|cr
+Armando González|DEL|Chivas|20|78|g|Hormiga
+Iker Fimbres|MED|Monterrey|20|73|cr
+Rómulo Zwarg|MED|Tigres|20|75|cr|Rómulo
+Joaquim Pereira|DEF|Tigres|20|77|mu|Joaquim
+Hugo Camberos|MED|Chivas|20|72|ll
+Mateusz Bogusz|MED|Cruz Azul|20|78|cr
+Robert Morales|DEL|Pumas|20|76|g
+Nicolás Castro|MED|Toluca|20|76|cr
+Fidel Ambríz|MED|Monterrey|20|73|co
+Bryan González|DEF|Chivas|20|72|la
+Everardo López|MED|Toluca|20|72|co
+Jordan Carrillo|MED|Pumas|20|73|ll
+Brian Gutiérrez|MED|Chivas|20|74|cr
 `;
 
 // Nacionalidad (código ISO de 2 letras) para la química de Selección. Quien no aparece aquí es mexicano (MX).
 // Para naturalizados se usa la selección que representaron.
 window.CULTO_PAIS_RAW = {
-  AR: "Nahuel Guzmán;Agustín Marchesín;Hernán Cristante;Federico Vilar;Nicolás Navarro;Óscar Ustari;Esteban Andrada;Ricardo La Volpe;Héctor Miguel Zelada;Miguel Marín;Nicolás Sánchez;José María Basanta;Osvaldo Batocletti;Daniel Brailovsky;Antonio Mohamed;Walter Gaitán;Lucas Lobos;Guido Pizarro;Lucas Zelarayán;Damián Álvarez;Damián Manso;Daniel Ludueña;César Delgado;Neri Cardozo;Maximiliano Meza;Guido Rodríguez;Rubens Sambueza;Emanuel Villa;Bruno Marioni;Mariano Pavone;Claudio López;Juan Pablo Sorín;Juan Ignacio Dinenno;Franco Jara;Nicolás Ibáñez;Julio Furch;Mauro Boselli;Matías Alustiza;Rodrigo Ruiz;Ismael Sosa;Walter Erviti;Hugo Norberto Castillo;Luciano Figueroa;Alfredo Moreno;Gustavo Campagnuolo;Julio Daniel Frías;Walter Silvani;Germán Arangio;Jorge Comas;Santiago Fernández;Ángel Sosa;Leandro Cufré;Diego Novaretti;Hernán Pellerano;Cristian Pellerano;Javier Gandolfi;Leonel Vangioni;Gustavo Cabral;Nicolás Freire;Carlos Izquierdoz;Lorenzo Faravelli;Carlos Rotondi;Pablo Barrientos;Enrique Triverio;Martín Bravo;Diego González;Lucas Romero;Juan Brunetta;Ángel Correa;Lucas Ocampos;Hugo Nervo;Emanuel Aguilera;Lisandro Magallán;Gonzalo Piovi;Federico Mancuello;Matías Kranevitter;Daniel Montenegro;José Paradela;Darío Benedetto;Silvio Romero;Milton Caraglio;Mauro Quiroga;Alexis Canelo;Lucas Di Yorio;Darío Cvitanich;Gustavo Bou;Daniel Villalva;Gabriel Pereyra;Marcelo Barovero;Ramiro Funes Mori",
+  AR: "Nahuel Guzmán;Agustín Marchesín;Hernán Cristante;Federico Vilar;Nicolás Navarro;Óscar Ustari;Esteban Andrada;Ricardo La Volpe;Héctor Miguel Zelada;Miguel Marín;Nicolás Sánchez;José María Basanta;Osvaldo Batocletti;Daniel Brailovsky;Antonio Mohamed;Walter Gaitán;Lucas Lobos;Guido Pizarro;Lucas Zelarayán;Damián Álvarez;Damián Manso;Daniel Ludueña;César Delgado;Neri Cardozo;Maximiliano Meza;Guido Rodríguez;Rubens Sambueza;Emanuel Villa;Bruno Marioni;Mariano Pavone;Claudio López;Juan Pablo Sorín;Juan Ignacio Dinenno;Franco Jara;Nicolás Ibáñez;Julio Furch;Mauro Boselli;Matías Alustiza;Rodrigo Ruiz;Ismael Sosa;Walter Erviti;Hugo Norberto Castillo;Luciano Figueroa;Alfredo Moreno;Gustavo Campagnuolo;Julio Daniel Frías;Walter Silvani;Germán Arangio;Jorge Comas;Santiago Fernández;Ángel Sosa;Leandro Cufré;Diego Novaretti;Hernán Pellerano;Cristian Pellerano;Javier Gandolfi;Leonel Vangioni;Gustavo Cabral;Nicolás Freire;Carlos Izquierdoz;Lorenzo Faravelli;Carlos Rotondi;Pablo Barrientos;Enrique Triverio;Martín Bravo;Diego González;Lucas Romero;Juan Brunetta;Ángel Correa;Lucas Ocampos;Hugo Nervo;Emanuel Aguilera;Lisandro Magallán;Gonzalo Piovi;Federico Mancuello;Matías Kranevitter;Daniel Montenegro;José Paradela;Darío Benedetto;Silvio Romero;Milton Caraglio;Mauro Quiroga;Alexis Canelo;Lucas Di Yorio;Darío Cvitanich;Gustavo Bou;Daniel Villalva;Gabriel Pereyra;Marcelo Barovero;Ramiro Funes Mori;Nicolás Castro",
   UY: "Sebastián Abreu;Vicente Sánchez;Richard Núñez;Carlos María Morales;Jonathan Rodríguez;Brian Lozano;Leonardo Fernández;Fernando Gorriarán;Nicolás López;Matías Britos;Rodrigo Aguirre;Brian Rodríguez;Sebastián Cáceres;Christian Tabó;Martín Cauteruccio;Jonathan Urretaviscaya;Ignacio Rivero;Nicolás Vikonis;Gustavo Biscayzacú;Federico Pereira;Egidio Arévalo Ríos;Carlos Sánchez;Federico Viñas;Iván Alonso;Gabriel Fernández",
-  CL: "Carlos Reinoso;Jorge Aravena;Carlos Poblete;Alberto Quintano;Ricardo Rojas;Iván Zamorano;Humberto Suazo;Héctor Mancilla;Nicolás Castillo;Eduardo Vargas;Reinaldo Navia;Rodrigo Millar;Bryan Rabello;Igor Lichnovsky;Diego Valdés;Jean Meneses;Víctor Dávila;Edson Puch;Sebastián González;Felipe Mora;Hugo Droguett;Sebastián Vegas;Esteban Paredes",
+  CL: "Carlos Reinoso;Jorge Aravena;Carlos Poblete;Alberto Quintano;Ricardo Rojas;Iván Zamorano;Humberto Suazo;Héctor Mancilla;Nicolás Castillo;Eduardo Vargas;Reinaldo Navia;Rodrigo Millar;Bryan Rabello;Igor Lichnovsky;Diego Valdés;Jean Meneses;Víctor Dávila;Edson Puch;Sebastián González;Felipe Mora;Hugo Droguett;Sebastián Vegas;Esteban Paredes;Fabián Estay;Ivo Basay",
   CO: "Aquivaldo Mosquera;Darwin Quintero;Avilés Hurtado;Duvier Riascos;Dorlan Pabón;Jackson Martínez;Mateus Uribe;Andrés Chitiva;Luis Quiñones;Dayro Moreno;Stefan Medina;William Tesillo;Willer Ditta;Óscar Murillo;Kevin Mier;Camilo Vargas;Miguel Calero;Diber Cambindo;Roger Martínez;Nicolás Benedetti;Hugo Rodallega;Luis Gabriel Rey;Fernando Uribe;Cristian Borja;Stiven Barreiro;Andrés Andrade;Edwin Cardona;James Rodríguez;Harold Preciado;Juan Otero",
   EC: "Alex Aguinaga;Ángel Mena;Christian Benítez;Walter Ayoví;Enner Valencia;Michael Arroyo;Renato Ibarra;Romario Ibarra;Jefferson Montero;Ítalo Estupiñán;Fidel Martínez;Agustín Delgado;Joao Rojas;Bryan Angulo;Joffre Guerrón;Michael Estrada",
-  PY: "Salvador Cabañas;José Saturnino Cardozo;Roque Santa Cruz;Celso Ortiz;Richard Sánchez;Paulo da Silva;Darío Verón;Pablo Aguilar;Bruno Valdez;Juan Escobar;Cecilio Domínguez;Denis Caniza;Osvaldo Martínez;Edgar Benítez;Antony Silva;Juan Iturbe;Carlos González;Jonathan Fabbro",
-  BR: "Juninho;Rafael Carioca;Danilinho;Helinho;Claudinho;Ronaldinho;Camilo Sanvezzo;Tiago Volpi;Robert de Pinho;Leandro Augusto;Kléber Boas;José Damasceno;Evanivaldo Castro \u0022Cabinho\u0022;Matheus Doria;Rafael Sóbis;Gustavo Ferrareis",
+  PY: "Salvador Cabañas;José Saturnino Cardozo;Roque Santa Cruz;Celso Ortiz;Richard Sánchez;Paulo da Silva;Darío Verón;Pablo Aguilar;Bruno Valdez;Juan Escobar;Cecilio Domínguez;Denis Caniza;Osvaldo Martínez;Edgar Benítez;Antony Silva;Juan Iturbe;Carlos González;Jonathan Fabbro;Robert Morales",
+  BR: "Juninho;Rafael Carioca;Danilinho;Helinho;Claudinho;Ronaldinho;Camilo Sanvezzo;Tiago Volpi;Robert de Pinho;Leandro Augusto;Kléber Boas;José Damasceno;Evanivaldo Castro \u0022Cabinho\u0022;Matheus Doria;Rafael Sóbis;Gustavo Ferrareis;Ricardo Ferretti;Antonio Carlos Santos;Rómulo Zwarg;Joaquim Pereira",
   PE: "Raúl Ruidíaz;Anderson Santamaría;Pedro Aquino;Yoshimar Yotún;Juan Reynoso;Gerónimo Barbadillo;Santiago Ormeño",
   VE: "Juan Arango;Giancarlo Maldonado;Salomón Rondón",
   ES: "Emilio Butragueño;Sergio Canales;Óliver Torres;Álvaro Fidalgo;Sergio Ramos;Unai Bilbao;Alejandro Arribas;Édgar Méndez",
   FR: "André-Pierre Gignac;Florian Thauvin;Allan Saint-Maximin;Anthony Martial",
   US: "Brandon Vázquez;Joe Corona;Edgar Castillo;Jorge Villafaña;Alejandro Zendejas;Ventura Alvarado;Herculez Gómez;Cade Cowell",
   PT: "Paulinho", GR: "Giorgos Giakoumakis", MA: "Oussama Idrissi", CR: "Joel Campbell;Keylor Navas", PA: "Felipe Baloy;Adalberto Carrasquilla",
-  NL: "Javairô Dilrosun;Vincent Janssen", HN: "Milton Núñez", CM: "François Omam-Biyik", ZM: "Kalusha Bwalya", CV: "Djaniny Tavares"
+  NL: "Javairô Dilrosun;Vincent Janssen", PL: "Mateusz Bogusz", HN: "Milton Núñez", CM: "François Omam-Biyik", ZM: "Kalusha Bwalya", CV: "Djaniny Tavares"
 };
 
 // Carácter (1 = temple, 3 = normal, 5 = caliente). Quien no aparece es 3.

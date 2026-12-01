@@ -88,7 +88,7 @@
     det.sort((a, b) => b.pts - a.pts);
     return { total: Math.round(total * 10) / 10, partes, det };
   }
-  const PAIS_NOM = { MX: "Mexicanos", AR: "Argentinos", UY: "Uruguayos", CL: "Chilenos", CO: "Colombianos", EC: "Ecuatorianos", PY: "Paraguayos", BR: "Brasileños", PE: "Peruanos", VE: "Venezolanos", ES: "Españoles", FR: "Franceses", US: "Estadounidenses", PT: "Portugueses", NL: "Neerlandeses", GR: "Griegos", MA: "Marroquíes", CR: "Costarricenses", PA: "Panameños", HN: "Hondureños", CM: "Cameruneses", ZM: "Zambianos", CV: "Caboverdianos" };
+  const PAIS_NOM = { MX: "Mexicanos", AR: "Argentinos", UY: "Uruguayos", CL: "Chilenos", CO: "Colombianos", EC: "Ecuatorianos", PY: "Paraguayos", BR: "Brasileños", PE: "Peruanos", VE: "Venezolanos", ES: "Españoles", FR: "Franceses", US: "Estadounidenses", PT: "Portugueses", NL: "Neerlandeses", PL: "Polacos", GR: "Griegos", MA: "Marroquíes", CR: "Costarricenses", PA: "Panameños", HN: "Hondureños", CM: "Cameruneses", ZM: "Zambianos", CV: "Caboverdianos" };
   const bandera = c => String.fromCodePoint(...[...c].map(x => 127397 + x.charCodeAt(0)));
   function quimica(jugadores, motor) { return quimicaDetalle(jugadores, motor).total; }
 

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Créditos · Culto Fútbol MX</title>
+<style>
+body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;background:#f4efe3;color:#14202a}
+main{max-width:760px;margin:0 auto;padding:28px 20px 60px}h1{font-size:28px;margin:0 0 6px}
+a{color:#0f5132}.nota{color:#4b5a63;font-size:15px}li{margin:6px 0}
+</style>
+</head>
+<body><main>
+<p><a href="./">← Volver al juego</a></p>
+<h1>Créditos y avisos</h1>
+<p><b>Culto Fútbol MX es un sitio de aficionados, sin relación con ninguna liga ni con sus clubes.</b> Los escudos y nombres de los clubes son marcas de sus respectivos dueños.</p>
+<p>Las fotos de los jugadores provienen de <b>Wikimedia Commons</b> y se usan conforme a sus licencias. El crédito de cada foto aparece en su estampa y en la lista de abajo.</p>
+<h2>Fotos</h2>
+<ul id="lista"></ul>
+<p class="nota">¿Eres autor de alguna foto y quieres corregir el crédito o que la quitemos? Escríbenos desde el botón "Sugerencias y contacto" del juego.</p>
+</main>
+<script src="players.js"></script><script src="engine.js"></script><script src="fotos.js"></script>
+<script>
+const P = window.CULTO.cargar(window.CULTO_RAW), M = Object.fromEntries(P.map(p => [p.id, p])), F = window.CULTO_FOTOS || {};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const ids = Object.keys(F).filter(id => M[id] && F[id].credito).sort((a, b) => M[a].nombre.localeCompare(M[b].nombre, "es"));
+document.getElementById("lista").innerHTML = ids.length ? ids.map(id => `<li><b>${esc(M[id].nombre)}</b>: ${esc(F[id].credito)}${F[id].fuente ? ` · <a href="${esc(F[id].fuente)}" target="_blank" rel="noopener">ver en Commons</a>` : ""}</li>`).join("") : "<li>Todavía no hay fotos cargadas.</li>";
+</script>
+</body></html>
