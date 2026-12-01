@@ -459,7 +459,7 @@ tr.clas td:first-child{box-shadow:inset 4px 0 var(--pasto)}
 <script src="engine.js"></script>
 <script src="torneo.js"></script>
 <script src="fotos.js"></script>
-<script src="estampa.js?v=6"></script>
+<script src="estampa.js?v=7"></script>
 <script src="escudo.js"></script>
 <script>
 {
@@ -1518,13 +1518,19 @@ function pintarFotos() {
 }
 const etiquetaJug = x => `${x.nombre}${x.apodo ? " «" + x.apodo + "»" : ""} · ${x.club}`;
 function jugDeTexto(t) { t = (t || "").trim(); return P.find(x => etiquetaJug(x) === t) || P.find(x => x.nombre.toLowerCase() === t.toLowerCase()) || null; }
+function probarFoto(url) {
+  const l = ESTAMPA_FUENTES(url); let i = 0;
+  const intento = () => { const im = new Image(); im.onload = () => {}; im.onerror = () => { i++; if (i < l.length) intento(); else { const n = $("fAviso"); if (n) n.innerHTML = "⚠️ Wikimedia no entregó esta imagen al navegador. Espera un minuto y vuelve a darle Buscar foto; si sigue igual, mándale captura a Claude con el enlace."; } }; im.src = l[i]; };
+  intento();
+}
 function previaFoto() {
   const d = $("fPrev"); if (!d) return;
   const x = MAPA[fotoSel]; if (!x) { d.innerHTML = ""; return; }
   const F = window.CULTO_FOTOS = window.CULTO_FOTOS || {}, antes = F[x.id];
   if (fotoNueva) F[x.id] = fotoNueva;
-  d.innerHTML = `<div class="fprev">${ESTAMPA.estampa(x, {})}<div class="note" style="margin:0">${fotoNueva ? `<b>Vista previa.</b><br>Crédito: ${esc(fotoNueva.credito)}<br><a href="${esc(fotoNueva.fuente)}" target="_blank" rel="noopener">Ver en Commons</a><br><br>Si se ve bien, dale <b>Guardar</b>.` : antes ? `Foto actual. Crédito: ${esc(antes.credito)}` : "Este jugador todavía no tiene foto."}</div></div>`;
+  d.innerHTML = `<div class="fprev">${ESTAMPA.estampa(x, {})}<div class="note" style="margin:0">${fotoNueva ? `<b>Vista previa.</b><br>Crédito: ${esc(fotoNueva.credito)}<br><a href="${esc(fotoNueva.fuente)}" target="_blank" rel="noopener">Ver en Commons</a><br><span id="fAviso"></span><br>Si se ve bien, dale <b>Guardar</b>.` : antes ? `Foto actual. Crédito: ${esc(antes.credito)}` : "Este jugador todavía no tiene foto."}</div></div>`;
   if (fotoNueva) { if (antes) F[x.id] = antes; else delete F[x.id]; }
+  if (fotoNueva) probarFoto(fotoNueva.url);
   $("fGuardar").disabled = !fotoNueva;
 }
 async function buscarFotoCommons(entrada) {
@@ -1544,7 +1550,10 @@ async function buscarFotoCommons(entrada) {
   if (!info) throw new Error("No encontré esa foto en Commons. Revisa el enlace.");
   const m = info.extmetadata || {}, autor = sinHtml((m.Artist || {}).value) || "Autor desconocido", lic = sinHtml((m.LicenseShortName || {}).value) || "ver licencia en Commons";
   if (/fair use|non-free/i.test(lic)) throw new Error("Esa foto no tiene licencia libre. Elige otra.");
-  return { url: info.thumburl || info.url, credito: `${autor}, ${lic}`.slice(0, 280), fuente: info.descriptionurl || ("https://commons.wikimedia.org/wiki/" + encodeURIComponent(titulo)) };
+  const comp = u => { u = String(u || "").trim(); if (u.startsWith("//")) u = "https:" + u; return u.replace(/^http:\/\//i, "https://"); };
+  const url = comp(info.thumburl || info.url);
+  if (!/^https:\/\/upload\.wikimedia\.org\//.test(url)) throw new Error("Commons regresó una dirección rara para esa foto: " + url.slice(0, 120));
+  return { url, credito: `${autor}, ${lic}`.slice(0, 280), fuente: comp(info.descriptionurl) || ("https://commons.wikimedia.org/wiki/" + encodeURIComponent(titulo)) };
 }
 $("fotosPanel").addEventListener("input", e => { if (e.target.id === "fJug") { const x = jugDeTexto(e.target.value); if (x && x.id !== fotoSel) { fotoSel = x.id; fotoNueva = null; previaFoto(); } } });
 $("fotosPanel").addEventListener("click", async e => {
