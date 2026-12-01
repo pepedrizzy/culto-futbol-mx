@@ -1381,7 +1381,9 @@ setTimeout(() => { if (!db && !sb) asegurarConsentido(); }, 1500);
 function errTxt(e, def) {
   const m = e && (e.message || e.error_description || "");
   if (/permission denied|row-level security/i.test(m)) return "No tienes permiso para hacer eso.";
-  if (/violates check constraint/i.test(m)) return "Revisa tus datos: alias de 3 a 20 letras y nombre de equipo de hasta 28.";
+  if (/violates check constraint/i.test(m) && /clubes_(alias|equipo)/i.test(m)) return "Revisa tus datos: alias de 3 a 20 letras y nombre de equipo de hasta 28.";
+  if (/violates check constraint/i.test(m) && /fotos/i.test(m)) return "La foto no se pudo guardar: " + m;
+  if (/foreign key/i.test(m) && /fotos/i.test(m)) return "Ese jugador todavía no está en la base de datos. Corre otra vez 02_jugadores.sql en Supabase.";
   if (/Failed to fetch|NetworkError/i.test(m)) return "Sin conexión. Revisa tu internet.";
   return m && m.length < 140 ? m : def;
 }
@@ -1542,7 +1544,7 @@ async function buscarFotoCommons(entrada) {
   if (!info) throw new Error("No encontré esa foto en Commons. Revisa el enlace.");
   const m = info.extmetadata || {}, autor = sinHtml((m.Artist || {}).value) || "Autor desconocido", lic = sinHtml((m.LicenseShortName || {}).value) || "ver licencia en Commons";
   if (/fair use|non-free/i.test(lic)) throw new Error("Esa foto no tiene licencia libre. Elige otra.");
-  return { url: info.thumburl || info.url, credito: `${autor}, ${lic}`.slice(0, 200), fuente: info.descriptionurl || ("https://commons.wikimedia.org/wiki/" + encodeURIComponent(titulo)) };
+  return { url: info.thumburl || info.url, credito: `${autor}, ${lic}`.slice(0, 280), fuente: info.descriptionurl || ("https://commons.wikimedia.org/wiki/" + encodeURIComponent(titulo)) };
 }
 $("fotosPanel").addEventListener("input", e => { if (e.target.id === "fJug") { const x = jugDeTexto(e.target.value); if (x && x.id !== fotoSel) { fotoSel = x.id; fotoNueva = null; previaFoto(); } } });
 $("fotosPanel").addEventListener("click", async e => {
