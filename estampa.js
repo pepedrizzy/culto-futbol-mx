@@ -43,6 +43,8 @@
     // Foto opcional (fotos.js). Solo se aceptan imágenes de Wikimedia Commons, siempre con su crédito.
     const F = (window.CULTO_FOTOS || {})[p.id];
     const foto = F && /^https:\/\/upload\.wikimedia\.org\//.test(F.url || "") && F.credito ? F : null;
+    // Wikimedia solo sirve miniaturas en tamaños estándar (20, 40, 60, 120, 250, 330, 500, 960…); otros tamaños fallan con error 429.
+    const fotoSrc = foto ? foto.url.replace(/(\/thumb\/.+\/)\d+px-([^\/]+)$/, (_, a, b) => a + "330px-" + b) : "";
     return `<svg class="estampa" viewBox="0 0 160 224" role="img" aria-label="${esc(p.nombre)}, ${POS[p.pos]}, ${esc(p.club)}, media ${p.ovr}" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <linearGradient id="${id}o" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".35" stop-color="#e2b33c"/><stop offset=".6" stop-color="#b8860b"/><stop offset="1" stop-color="#f6d77a"/></linearGradient>
@@ -56,7 +58,7 @@
 <g clip-path="url(#${id}v)">
 <rect x="10" y="10" width="140" height="160" fill="url(#${id}f)"/>
 <circle cx="80" cy="96" r="58" fill="#fff" opacity=".35"/>
-${foto ? `<image href="${esc(foto.url)}" x="10" y="10" width="140" height="160" preserveAspectRatio="xMidYMin slice"/>` : `<g transform="translate(0,-20)"><g clip-path="url(#${id}c)"><rect x="20" y="118" width="120" height="100" fill="${c1}"/>${patron}</g>
+${foto ? `<image href="${esc(fotoSrc)}" x="10" y="10" width="140" height="160" preserveAspectRatio="xMidYMin slice"/>` : `<g transform="translate(0,-20)"><g clip-path="url(#${id}c)"><rect x="20" y="118" width="120" height="100" fill="${c1}"/>${patron}</g>
 <path d="M66 124 L80 140 L94 124" fill="none" stroke="${c2 === "#ffffff" && lum(c1) > 0.8 ? "#14202a" : c2}" stroke-width="4" stroke-linejoin="round"/>
 <rect x="72" y="108" width="16" height="18" rx="6" fill="#2a2320"/>
 <ellipse cx="80" cy="88" rx="22" ry="26" fill="#2a2320"/>

@@ -459,7 +459,7 @@ tr.clas td:first-child{box-shadow:inset 4px 0 var(--pasto)}
 <script src="engine.js"></script>
 <script src="torneo.js"></script>
 <script src="fotos.js"></script>
-<script src="estampa.js"></script>
+<script src="estampa.js?v=6"></script>
 <script src="escudo.js"></script>
 <script>
 {
@@ -1537,7 +1537,7 @@ async function buscarFotoCommons(entrada) {
   } catch (e) {}
   if (!titulo || !/^(File|Archivo):/i.test(titulo)) throw new Error("Pega la dirección de la página de la foto en Commons (commons.wikimedia.org/wiki/File:...).");
   titulo = titulo.replace(/^Archivo:/i, "File:");
-  const api = "https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=400&titles=" + encodeURIComponent(titulo);
+  const api = "https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=330&titles=" + encodeURIComponent(titulo);
   const r = await fetch(api); const j = await r.json();
   const pg = Object.values((j.query || {}).pages || {})[0];
   const info = pg && pg.imageinfo && pg.imageinfo[0];
