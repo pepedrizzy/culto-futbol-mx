@@ -459,7 +459,7 @@ tr.clas td:first-child{box-shadow:inset 4px 0 var(--pasto)}
 <script src="engine.js"></script>
 <script src="torneo.js"></script>
 <script src="fotos.js"></script>
-<script src="estampa.js?v=7"></script>
+<script src="estampa.js?v=8"></script>
 <script src="escudo.js"></script>
 <script>
 {
@@ -1538,7 +1538,7 @@ async function buscarFotoCommons(entrada) {
   try {
     const u = new URL(entrada);
     if (/commons\.wikimedia\.org$/.test(u.hostname)) titulo = decodeURIComponent(u.pathname.split("/wiki/")[1] || "") || u.searchParams.get("title");
-    else if (/upload\.wikimedia\.org$/.test(u.hostname)) { const partes = u.pathname.split("/"); const i = partes.indexOf("thumb"); titulo = "File:" + decodeURIComponent(i >= 0 ? partes[i + 3] : partes[partes.length - 1]); }
+    else if (/(upload|thumb)\.wikimedia\.org$/.test(u.hostname)) { const partes = u.pathname.split("/"); const i = partes.indexOf("thumb"); titulo = "File:" + decodeURIComponent(i >= 0 ? partes[i + 3] : partes[partes.length - 1]); }
     if (u.hash && /^#\/media\//.test(u.hash)) titulo = decodeURIComponent(u.hash.replace("#/media/", ""));
   } catch (e) {}
   if (!titulo || !/^(File|Archivo):/i.test(titulo)) throw new Error("Pega la dirección de la página de la foto en Commons (commons.wikimedia.org/wiki/File:...).");
@@ -1550,9 +1550,9 @@ async function buscarFotoCommons(entrada) {
   if (!info) throw new Error("No encontré esa foto en Commons. Revisa el enlace.");
   const m = info.extmetadata || {}, autor = sinHtml((m.Artist || {}).value) || "Autor desconocido", lic = sinHtml((m.LicenseShortName || {}).value) || "ver licencia en Commons";
   if (/fair use|non-free/i.test(lic)) throw new Error("Esa foto no tiene licencia libre. Elige otra.");
-  const comp = u => { u = String(u || "").trim(); if (u.startsWith("//")) u = "https:" + u; return u.replace(/^http:\/\//i, "https://"); };
+  const comp = u => { u = String(u || "").trim(); if (u.startsWith("//")) u = "https:" + u; return u.replace(/^http:\/\//i, "https://").split("?")[0].split("#")[0]; };
   const url = comp(info.thumburl || info.url);
-  if (!/^https:\/\/upload\.wikimedia\.org\//.test(url)) throw new Error("Commons regresó una dirección rara para esa foto: " + url.slice(0, 120));
+  if (!/^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(url)) throw new Error("Commons regresó una dirección rara para esa foto: " + url.slice(0, 120));
   return { url, credito: `${autor}, ${lic}`.slice(0, 280), fuente: comp(info.descriptionurl) || ("https://commons.wikimedia.org/wiki/" + encodeURIComponent(titulo)) };
 }
 $("fotosPanel").addEventListener("input", e => { if (e.target.id === "fJug") { const x = jugDeTexto(e.target.value); if (x && x.id !== fotoSel) { fotoSel = x.id; fotoNueva = null; previaFoto(); } } });
