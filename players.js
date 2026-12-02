@@ -193,6 +193,7 @@ Roberto Alvarado|MED|Chivas|20|80|ll
 Fernando Beltrán|MED|Chivas|20|79|co
 Luis Montes|MED|León|10|82|cr
 Carlos Peña|MED|León|10|80|cr|Gullit
+Josep Guardiola|MED|Dorados|00|82|cr|Pep
 Elías Hernández|MED|León|10|80|ll
 Jean Meneses|MED|León|20|80|ll
 Aldo Rocha|MED|Atlas|20|80|co
@@ -300,6 +301,8 @@ Luis Gabriel Rey|DEL|Morelia|00|81|g
 Raúl Ruidíaz|DEL|Morelia|10|82|v
 Ismael Sosa|DEL|Pumas|10|80|v
 Emilio Butragueño|DEL|Celaya|90|81|c
+Landon Donovan|DEL|León|10|77|v
+Jérémy Ménez|DEL|América|10|80|ll
 Iván Zamorano|DEL|América|00|82|g
 Jorge Comas|DEL|Veracruz|80|83|g
 José Juan Macías|DEL|Chivas|20|79|g
@@ -629,9 +632,9 @@ window.CULTO_PAIS_RAW = {
   BR: "Juninho;Rafael Carioca;Danilinho;Helinho;Claudinho;Ronaldinho;Camilo Sanvezzo;Tiago Volpi;Robert de Pinho;Leandro Augusto;Kléber Boas;José Damasceno;Evanivaldo Castro \u0022Cabinho\u0022;Matheus Doria;Rafael Sóbis;Gustavo Ferrareis;Ricardo Ferretti;Antonio Carlos Santos;Rómulo Zwarg;Joaquim Pereira",
   PE: "Raúl Ruidíaz;Anderson Santamaría;Pedro Aquino;Yoshimar Yotún;Juan Reynoso;Gerónimo Barbadillo;Santiago Ormeño",
   VE: "Juan Arango;Giancarlo Maldonado;Salomón Rondón",
-  ES: "Emilio Butragueño;Sergio Canales;Óliver Torres;Álvaro Fidalgo;Sergio Ramos;Unai Bilbao;Alejandro Arribas;Édgar Méndez",
-  FR: "André-Pierre Gignac;Florian Thauvin;Allan Saint-Maximin;Anthony Martial",
-  US: "Brandon Vázquez;Joe Corona;Edgar Castillo;Jorge Villafaña;Alejandro Zendejas;Ventura Alvarado;Herculez Gómez;Cade Cowell",
+  ES: "Josep Guardiola;Emilio Butragueño;Sergio Canales;Óliver Torres;Álvaro Fidalgo;Sergio Ramos;Unai Bilbao;Alejandro Arribas;Édgar Méndez",
+  FR: "Jérémy Ménez;André-Pierre Gignac;Florian Thauvin;Allan Saint-Maximin;Anthony Martial",
+  US: "Landon Donovan;Brandon Vázquez;Joe Corona;Edgar Castillo;Jorge Villafaña;Alejandro Zendejas;Ventura Alvarado;Herculez Gómez;Cade Cowell",
   PT: "Paulinho", GR: "Giorgos Giakoumakis", MA: "Oussama Idrissi", CR: "Joel Campbell;Keylor Navas", PA: "Felipe Baloy;Adalberto Carrasquilla",
   NL: "Javairô Dilrosun;Vincent Janssen", PL: "Mateusz Bogusz", HN: "Milton Núñez", CM: "François Omam-Biyik", ZM: "Kalusha Bwalya", CV: "Djaniny Tavares"
 };
@@ -640,7 +643,7 @@ window.CULTO_PAIS_RAW = {
 // Los calientes meten más intensidad, pero se hacen expulsar más.
 window.CULTO_CARACTER_RAW = {
   5: "Cuauhtémoc Blanco;Christian Giménez;Rubens Sambueza;Adolfo Bautista;Javier Aguirre;Carlos Salcedo;Héctor Reynoso;Sergio Ramos;Nery Castillo",
-  4: "Carlos Salcido;Rafael Márquez;Duilio Davino;Francisco Javier Rodríguez;Joel Huiqui;Jair Pereira;Darío Verón;Juan Pablo Sorín;Edson Álvarez;Sebastián Abreu;Gerardo Torrado;Nahuel Guzmán;Ignacio Ambriz;Edgar Dueñas;Alfredo Tena;Tomás Boy;Paul Aguilar;César Montes;Gilberto Sepúlveda;Leobardo López;Julio César Domínguez;Jesús Dueñas;Severo Meza;Leandro Cufré;Igor Lichnovsky;Lucas Romero;Pedro Aquino;Guido Pizarro;Celso Ortiz;Juan Escobar;Pablo Aguilar;Bruno Valdez;Carlos Reinoso;Alberto Quintano;Egidio Arévalo Ríos;Matías Kranevitter;Esteban Paredes;Aquivaldo Mosquera;Felipe Baloy;Humberto Suazo;Francisco Fonseca;Diego Reyes;Hugo Nervo;Jesús Orozco;Héctor Moreno",
-  2: "Jared Borgetti;Claudio Suárez;Ramón Ramírez;Alex Aguinaga;Pável Pardo;Andrés Guardado;Guillermo Ochoa;Ricardo Peláez;Luis Roberto Alves \u0022Zague\u0022;Evanivaldo Castro \u0022Cabinho\u0022;Alfredo Talavera;Carlos Sánchez;Diego Valdés;Álvaro Fidalgo;Juninho;Ronaldinho;Christian Benítez;Damián Manso;Cristóbal Ortega;Miguel Marín;Ramón Morales;Andrés Chitiva;Salvador Cabañas;Kalusha Bwalya;Raúl Jiménez;Oribe Peralta;Alberto García Aspe;Pablo Larios;Jorge Campos",
-  1: "Óscar Pérez;Benjamín Galindo;Emilio Butragueño;Hugo Sánchez"
+  4: "Jérémy Ménez;Carlos Salcido;Rafael Márquez;Duilio Davino;Francisco Javier Rodríguez;Joel Huiqui;Jair Pereira;Darío Verón;Juan Pablo Sorín;Edson Álvarez;Sebastián Abreu;Gerardo Torrado;Nahuel Guzmán;Ignacio Ambriz;Edgar Dueñas;Alfredo Tena;Tomás Boy;Paul Aguilar;César Montes;Gilberto Sepúlveda;Leobardo López;Julio César Domínguez;Jesús Dueñas;Severo Meza;Leandro Cufré;Igor Lichnovsky;Lucas Romero;Pedro Aquino;Guido Pizarro;Celso Ortiz;Juan Escobar;Pablo Aguilar;Bruno Valdez;Carlos Reinoso;Alberto Quintano;Egidio Arévalo Ríos;Matías Kranevitter;Esteban Paredes;Aquivaldo Mosquera;Felipe Baloy;Humberto Suazo;Francisco Fonseca;Diego Reyes;Hugo Nervo;Jesús Orozco;Héctor Moreno",
+  2: "Landon Donovan;Jared Borgetti;Claudio Suárez;Ramón Ramírez;Alex Aguinaga;Pável Pardo;Andrés Guardado;Guillermo Ochoa;Ricardo Peláez;Luis Roberto Alves \u0022Zague\u0022;Evanivaldo Castro \u0022Cabinho\u0022;Alfredo Talavera;Carlos Sánchez;Diego Valdés;Álvaro Fidalgo;Juninho;Ronaldinho;Christian Benítez;Damián Manso;Cristóbal Ortega;Miguel Marín;Ramón Morales;Andrés Chitiva;Salvador Cabañas;Kalusha Bwalya;Raúl Jiménez;Oribe Peralta;Alberto García Aspe;Pablo Larios;Jorge Campos",
+  1: "Josep Guardiola;Óscar Pérez;Benjamín Galindo;Emilio Butragueño;Hugo Sánchez"
 };

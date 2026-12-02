@@ -328,12 +328,12 @@ tr.clas td:first-child{box-shadow:inset 4px 0 var(--pasto)}
         <div id="rivales"></div>
       </div>
       <div id="partido">
-        <div class="panel"><h2>El partido</h2><p class="note">Toca el nombre de un rival para ver su alineación antes de retarlo. Los amistosos no cuentan para el torneo. El motor simula 24 jugadas: tu medio contra su medio pelea la posesión, tu ataque contra su defensa genera ocasiones y el tirador contra su portero decide el gol. Contra la comunidad juegas una vez por rival al día. Se guardan tus últimos 40 amistosos; los más viejos se borran solos.</p></div>
+        <div class="panel"><h2>El partido</h2><p class="note">Toca el nombre de un rival para ver su alineación antes de retarlo. Los amistosos no cuentan para el torneo. El motor simula 24 jugadas: tu medio contra su medio pelea la posesión, tu ataque contra su defensa genera ocasiones y el tirador contra su portero decide el gol. Contra la comunidad juegas una vez por rival al día. Tus puntos en la tabla de amistosos se suman para siempre; en tu historial se ven tus últimos 40 partidos.</p></div>
       </div>
     </div>
     <div class="panel" style="margin-top:16px">
       <h2>Tabla de amistosos</h2>
-      <p class="note" style="margin:0 0 8px">📝 Cada club guarda sus <b>últimos 40 amistosos</b>. Al jugar el 41, se borra el más viejo y deja de contar en esta tabla. Los torneos no se borran.</p>
+      <p class="note" style="margin:0 0 8px">📝 Esta tabla <b>suma todos tus amistosos y no se borra</b>. En tu historial solo se muestran tus últimos 40 partidos.</p>
       <div class="scroll"><table><thead><tr><th>#</th><th>Equipo</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>DG</th><th>Pts</th></tr></thead><tbody id="tbody"></tbody></table></div>
     </div>
     <div class="panel"><h2>Últimos amistosos</h2><ul class="relato" id="ultimos"></ul></div>
@@ -371,7 +371,7 @@ tr.clas td:first-child{box-shadow:inset 4px 0 var(--pasto)}
         <p><b>Carácter y tarjetas:</b> cada jugador tiene carácter. Los 🔥 calientes juegan con más garra (suben un poco la fuerza del equipo), pero se ganan más tarjetas; los 🧊 de temple casi nunca se hacen expulsar. En los partidos hay faltas, amarillas, rojas y penales: con una roja tu equipo juega con uno menos y baja su rendimiento el resto del partido. Los penales los cobra tu mejor tirador contra el portero rival.</p>
         <p><b>Fuera de posición:</b> un jugador en una línea que no es la suya rinde 12 puntos menos; un portero de campo, 40 menos.</p>
         <p><b>Dorsales:</b> con el 11 completo, toca «Editar dorsales» y ponle a cada jugador el número que quieras. Aparece en la cancha y en el relato de los partidos.</p>
-        <p><b>Amistosos:</b> no cuentan para el torneo. Contra cada rival juegas una vez al día. Se guardan tus últimos 40; al jugar el 41, el más viejo se borra y sale de la tabla de amistosos.</p>
+        <p><b>Amistosos:</b> no cuentan para el torneo. Contra cada rival juegas una vez al día. Todos suman para siempre en la tabla de amistosos; en tu historial se ven tus últimos 40 partidos.</p>
         <p><b>Torneo:</b> inscribe tu 11 y cuando se juntan 18 clubes se juega en vivo un torneo corto completo (dura unos 2 minutos: las jornadas pasan rápido y cada partido de liguilla tarda 10 segundos para que lo veas): 17 jornadas todos contra todos y los 8 mejores a la liguilla de ida y vuelta. En Plata y Descenso puedes jugar un torneo cada 6 horas; en Oro y Élite, uno por día. Si el global queda empatado en cuartos o semis avanza el mejor ubicado; la final se define en penales. Tu 11 queda bloqueado mientras esperas a que se llene el torneo.</p>
         <p><b>Divisiones:</b> hay cuatro, Descenso, Plata, Oro y Élite. Todos empiezan en Plata. En cada torneo el campeón sube una división y el último de la tabla baja una. Los equipos de la casa son más fuertes entre más alta la división.</p>
         <p><b>Campeones:</b> cada campeón entra al Salón de Campeones. Solo los campeones de Élite juegan la Copa de Campeones, que se arma cada 8 campeones de Élite.</p>
@@ -386,7 +386,7 @@ tr.clas td:first-child{box-shadow:inset 4px 0 var(--pasto)}
       <a href="https://kick.com/ciiceero" target="_blank" rel="noopener" class="pbtn kk">🟢 Ciiceero en Kick</a>
       <button type="button" id="contactoBtn" class="pbtn ct">💬 Sugerencias y contacto</button>
     </div>
-    <p class="pie-txt"><a href="privacidad.html">Aviso de privacidad</a> · <a href="creditos.html">Créditos</a> · Culto Fútbol MX · versión 10</p>
+    <p class="pie-txt"><a href="privacidad.html">Aviso de privacidad</a> · <a href="creditos.html">Créditos</a> · Culto Fútbol MX · versión 12</p>
     <p class="pie-txt" style="border-radius:12px;max-width:640px">Culto Fútbol MX es un sitio de aficionados, sin relación con ninguna liga ni con sus clubes. Los escudos y nombres de los clubes son marcas de sus respectivos dueños. Fotos: Wikimedia Commons, con el crédito de cada una en su estampa.</p>
   </footer>
   <div id="nuevaVersion" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:60;background:#f3c74a;color:#14202a;border-radius:14px;padding:12px 14px;font-weight:700;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 6px 24px rgba(0,0,0,.4)">
@@ -396,7 +396,7 @@ tr.clas td:first-child{box-shadow:inset 4px 0 var(--pasto)}
   <script>
   // Todos deben usar la misma versión: con archivos viejos el torneo se calcula distinto.
   (function () {
-    const VERSION = "10";
+    const VERSION = "12";
     async function revisar() {
       try {
         const r = await fetch("version.txt?" + Date.now(), { cache: "no-store" });
@@ -477,13 +477,13 @@ tr.clas td:first-child{box-shadow:inset 4px 0 var(--pasto)}
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js?v=10"></script>
-<script src="players.js?v=10"></script>
-<script src="engine.js?v=10"></script>
-<script src="torneo.js?v=10"></script>
-<script src="fotos.js?v=10"></script>
-<script src="estampa.js?v=10"></script>
-<script src="escudo.js?v=10"></script>
+<script src="config.js?v=12"></script>
+<script src="players.js?v=12"></script>
+<script src="engine.js?v=12"></script>
+<script src="torneo.js?v=12"></script>
+<script src="fotos.js?v=12"></script>
+<script src="estampa.js?v=12"></script>
+<script src="escudo.js?v=12"></script>
 <script>
 {
 const C = window.CULTO, P = C.cargar(window.CULTO_RAW), MAPA = {};
@@ -1230,7 +1230,7 @@ function pintarCampeones() {
 
 // ---------- tabla ----------
 function pintarTabla() {
-  const eqs = otros.filter(o => completo(o)), T = {};
+  const eqs = otros.filter(o => completo(o) || (TABLA_AMI && TABLA_AMI.has(o.id))), T = {};
   eqs.forEach(o => T[o.id] = { o, pj: 0, g: 0, e: 0, p: 0, gf: 0, gc: 0 });
   const res = [];
   otros.forEach(o => o.partidos.forEach(m => {
@@ -1240,6 +1240,7 @@ function pintarTabla() {
     if (m.gf > m.gc) { a.g++; b.p++; } else if (m.gf < m.gc) { b.g++; a.p++; } else { a.e++; b.e++; }
     res.push({ t: +m.t || 0, a: a.o, b: b.o, gf: m.gf, gc: m.gc });
   }));
+  if (TABLA_AMI) Object.values(T).forEach(x => { const s = TABLA_AMI.get(x.o.id); Object.assign(x, s ? { pj: s.pj, g: s.g, e: s.e, p: s.p, gf: s.gf, gc: s.gc } : { pj: 0, g: 0, e: 0, p: 0, gf: 0, gc: 0 }); });
   const fil = Object.values(T).map(x => ({ ...x, pts: x.g * 3 + x.e, dg: x.gf - x.gc })).sort((a, b) => b.pts - a.pts || b.dg - a.dg || b.gf - a.gf);
   $("tbody").innerHTML = fil.length ? fil.map((x, i) => `<tr class="${x.o.id === uid ? "yo" : ""}"><td>${i + 1}</td><td><b>${esc(x.o.equipo || "Sin nombre")}</b><br><small>${esc(x.o.alias)}</small></td><td>${x.pj}</td><td>${x.g}</td><td>${x.e}</td><td>${x.p}</td><td>${x.dg > 0 ? "+" : ""}${x.dg}</td><td><b>${x.pts}</b></td></tr>`).join("") : `<tr><td colspan="8" style="text-align:left;white-space:normal">${db ? "Aún no hay equipos completos en la comunidad." : "La tabla aparece cuando entras con tu cuenta de Claude."}</td></tr>`;
   res.sort((a, b) => b.t - a.t);
@@ -1513,6 +1514,13 @@ $("fContacto").addEventListener("submit", async e => {
   else toast("No se pudo enviar. Intenta otra vez en un momento.");
 });
 // ---------- fotos de jugadores (solo administradores) ----------
+// Tabla de amistosos permanente (la suma el servidor; no se borra con el límite de 40).
+var TABLA_AMI = null;
+async function cargarTablaAmi() {
+  if (!sb) return;
+  try { const r = await sb.from("amistosos_tabla").select("club_id,pj,g,e,p,gf,gc"); if (!r.error && Array.isArray(r.data)) TABLA_AMI = new Map(r.data.map(x => [x.club_id, x])); } catch (e) {}
+}
+function recargarTablaAmi() { clearTimeout(recargarTablaAmi.t); recargarTablaAmi.t = setTimeout(async () => { await cargarTablaAmi(); pintarTabla(); }, 900); }
 async function cargarFotos() {
   if (!sb) return;
   const r = await sb.from("fotos").select("jugador_id,url,credito,fuente");
@@ -1635,7 +1643,7 @@ async function conectar() {
   uid = session ? session.user.id : null; correo = session ? session.user.email : "";
   puedeEscribir = !!uid;
   try {
-    await Promise.all([cargarClubes(), cargarTorneos(), cargarFotos()]);
+    await Promise.all([cargarClubes(), cargarTorneos(), cargarFotos(), cargarTablaAmi()]);
     if (uid) {
       const r = await sb.rpc("es_admin"); esDueno = !!(r && r.data);
       const mio = otros.find(o => o.id === uid);
@@ -1655,7 +1663,7 @@ async function conectar() {
       if (p.eventType === "DELETE") otros = otros.filter(o => o.id !== (p.old && p.old.id));
       else { const x = filaAClub(p.new); if (x) otros = [...otros.filter(o => o.id !== x.id), x]; if (x && x.id === uid) { me.inscripcion = x.inscripcion; me.consentido = x.consentido; if (!sucio) { me.partidos = x.partidos; } } }
       if (!sucio) pintarTodo(); else { pintarRivales(); pintarTabla(); pintarTorneo(); }
-      pintarEstado();
+      pintarEstado(); if (TABLA_AMI) recargarTablaAmi();
     })
     .on("postgres_changes", { event: "*", schema: "public", table: "torneos" }, async () => { await cargarTorneos(); pintarTodo(); })
     .subscribe();

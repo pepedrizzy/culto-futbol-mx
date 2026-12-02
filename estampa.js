@@ -29,7 +29,7 @@ window.ESTAMPA_FALLA = el => {
     "Puebla": ["#ffffff", "#0033a0", "banda"], "Morelia": ["#f2c200", "#c8102e", "mitades"], "Tecos": ["#f5f1e6", "#7a1f2b", "banda"],
     "Atlante": ["#a50044", "#004d98", "rayas"], "Veracruz": ["#d2232a", "#ffffff", "rayas"], "Querétaro": ["#0b2d6b", "#111111", "rayas"],
     "Tijuana": ["#c8102e", "#111111", "rayas"], "Jaguares": ["#f26522", "#111111", "liso"], "San Luis": ["#d2232a", "#0b2d6b", "banda"],
-    "Indios": ["#c8102e", "#111111", "liso"], "Celaya": ["#0a6e3a", "#ffffff", "liso"], "Toros Neza": ["#ffffff", "#d50032", "banda"],
+    "Indios": ["#c8102e", "#111111", "liso"], "Celaya": ["#0a6e3a", "#ffffff", "liso"], "Dorados": ["#e0a526", "#0b2545", "banda"], "Toros Neza": ["#ffffff", "#d50032", "banda"],
     "Irapuato": ["#ffffff", "#d50032", "banda"]
   };
   const ERA = { "60s": "#b8915a", "70s": "#d9762b", "80s": "#1f8a8a", "90s": "#6b3fa0", "00s": "#2b6cb0", "10s": "#2f855a", "20s": "#d6006f" };
